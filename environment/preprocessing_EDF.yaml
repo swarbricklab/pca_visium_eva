@@ -1,0 +1,12 @@
+name: preprocessing
+
+channels:
+  - conda-forge
+  - bioconda
+  - pypi
+
+dependencies:
+  - python>=3.8
+  - anndata
+  - scanpy
+  - arpack
