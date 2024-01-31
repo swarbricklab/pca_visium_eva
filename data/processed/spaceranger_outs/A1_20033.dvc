@@ -1,4 +1,4 @@
-md5: b8b3a5ff8f84319fed91d72eb3eafd7f
+md5: 9344010290305b8acd25c514507a5e61
 frozen: true
 deps:
 - path: GIMR_GWCCG_230203_ALESWA_10x_Visium_FFPE/analyses/A1_20033/VISIUM/A1_20033
@@ -7,3 +7,6 @@ deps:
     rev_lock: 3eb2110996256c71c63c06580a757941c86eef97
 outs:
 - path: A1_20033
+  md5: 485adbfb4158ba490edbee37274af100.dir
+  size: 9321581753
+  nfiles: 64

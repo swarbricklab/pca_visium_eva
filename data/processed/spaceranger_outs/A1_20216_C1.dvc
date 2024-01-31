@@ -1,4 +1,4 @@
-md5: fddac962b23edf28f44d0994e31d08bc
+md5: d0d904805d60cf9702e0a7c7414b8f00
 frozen: true
 deps:
 - path: GIMR_GWCCG_230203_ALESWA_10x_Visium_FFPE/analyses/A1_20216_C1/VISIUM/A1_20216_C1
@@ -7,3 +7,6 @@ deps:
     rev_lock: 3eb2110996256c71c63c06580a757941c86eef97
 outs:
 - path: A1_20216_C1
+  md5: 9dc080bf9f44f2dc5ac1ca1c1a4b0e6d.dir
+  size: 6094103254
+  nfiles: 64
