@@ -1,0 +1,9 @@
+md5: de33debe75460b0763d0b07c1d0f8692
+frozen: true
+deps:
+- path: GIMR_GWCCG_230203_ALESWA_10x_Visium_FFPE/analyses/C1_20153_C1/VISIUM/C1_20153_C1
+  repo:
+    url: git@github.com:swarbricklab/visium-counts.git
+    rev_lock: 3eb2110996256c71c63c06580a757941c86eef97
+outs:
+- path: C1_20153_C1
