@@ -1,0 +1,5 @@
+outs:
+- md5: 37d2df9f6240cda03bfdcc87a718c571.dir
+  size: 7341169180
+  nfiles: 30
+  path: anndata_objects
