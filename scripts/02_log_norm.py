@@ -49,20 +49,10 @@ min_count=args["min_count"]
 min_gene=args["min_gene"]
 
 
-# --- Get the section_id
-
-# Extract the section_id
-sample_dir = os.path.join(project_dir, 'config')
-sample_sheet_file = 'sample_sheet.csv'
-
-sample_sheet = pd.read_csv(os.path.join(sample_dir, sample_sheet_file))
-section_id = sample_sheet[sample_sheet['sample_name'] == sample_id]['sample_id'].values[0]
-
-
 # --- Load the raw anndata object
 
 input_adata_dir = os.path.join(project_dir, h5ad_dir, 'raw')
-adata = ad.read(os.path.join(input_adata_dir, f'{section_id}_raw.h5ad'))
+adata = ad.read(os.path.join(input_adata_dir, f'{sample_id}_raw.h5ad'))
 
 
 # --- Do some very conservative filtering: only spots with 0 counts
@@ -72,7 +62,7 @@ sc.pp.filter_cells(adata, min_counts=1)
 adata.layers['filtered_counts'] = adata.X
 
 
-# ---- Normalization
+# --- Normalization
 
 adata.layers['norm'] = sc.pp.normalize_total(adata, layer='filtered_counts', target_sum=1e4, inplace=False)['X']
 
@@ -86,6 +76,29 @@ adata.layers['scaled'] = sc.pp.scale(adata.layers['log_norm'], max_value=10, cop
 sc.pp.highly_variable_genes(adata, layer='log_norm', flavor='seurat', n_top_genes=2000)
 
 
+# --- PCA, UMAP + clustering
+
+seed = 42
+
+# create a new object
+pca_obj = ad.AnnData(adata.layers['scaled'])
+pca_obj.var = adata.var
+sc.tl.pca(pca_obj, n_comps = 50, zero_center = True, svd_solver='arpack', random_state = seed, return_info = True, use_highly_variable = True)
+
+adata.uns['pca'] = pca_obj.uns['pca']
+adata.obsm['X_pca'] = pca_obj.obsm['X_pca']
+adata.varm['PCs'] = pca_obj.varm['PCs']
+
+# neighbourhood graph
+sc.pp.neighbors(adata, n_pcs=50, random_state=seed)
+
+# calculate umap
+sc.tl.umap(adata, random_state=seed)
+
+# Leiden clustering
+sc.tl.leiden(adata, key_added='leiden', resolution=1)
+
+
 # --- Save output
 
 outs_dir = os.path.join(h5ad_dir, 'log_norm')
@@ -94,6 +107,6 @@ os.makedirs(outs_dir, exist_ok=True)
 
 print(f"Saving .h5ad files to {outs_dir}")
 
-ad.AnnData.write(adata, filename=os.path.join(outs_dir, f"{section_id}_log_norm.h5ad"))
+ad.AnnData.write(adata, filename=os.path.join(outs_dir, f"{sample_id}_log_norm.h5ad"))
 
 print("Script succesfully completed")
