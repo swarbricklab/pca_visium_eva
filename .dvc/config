@@ -1,0 +1,4 @@
+[core]
+    remote = pca_visium_eva
+['remote "pca_visium_eva"']
+    url = ssh://gadi-dm.nci.org.au/g/data/a56/dvc/datasets/pca_visium_eva
