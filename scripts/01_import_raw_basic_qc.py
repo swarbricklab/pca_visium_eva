@@ -160,7 +160,7 @@ os.makedirs(outs_dir, exist_ok=True)
 
 print(f"Saving .h5ad files to {outs_dir}")
 
-ad.AnnData.write(adata, filename=os.path.join(outs_dir, f"{section_id}_raw.h5ad"))
+# ad.AnnData.write(adata, filename=os.path.join(outs_dir, f"{section_id}_raw.h5ad"))
 
 
 # --- Also make an object from the raw feature bc matrix
@@ -175,6 +175,10 @@ adata = sc.read_visium(
 )
 
 adata.var_names_make_unique()
+
+# Calculate qc metrics
+sc.pp.calculate_qc_metrics(adata, percent_top=None, log1p=False, inplace=True)
+
 
 # --- Save output
 
