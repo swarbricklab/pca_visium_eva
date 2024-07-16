@@ -1,0 +1,13 @@
+md5: 4c8fb1eac1100049f3cb974ef0e6bf89
+frozen: true
+deps:
+- path: 
+    GIMR_CGP_240524_ALESWA_VisiumCytAssist_FFPE/PCa20153_C1_20128_C1/spaceranger_count_cytassist/PCa20153_C1_20128_C1/outs
+  repo:
+    url: git@github.com:swarbricklab/visium-counts.git
+    rev_lock: 9659a598e1292d82bf0ca9480294738f5a8edac0
+outs:
+- md5: 7b4519904c43d15507c568fd4841f6f8.dir
+  size: 27811050748
+  nfiles: 72
+  path: outs
