@@ -1,0 +1,5 @@
+outs:
+- md5: 952167812a1bd669b599181b2a39215b.dir
+  size: 243036
+  nfiles: 2
+  path: spot_annotations
