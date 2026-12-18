@@ -1,0 +1,14 @@
+md5: 26782b22fc5f2c0886500c2480c90f7e
+frozen: true
+deps:
+- path: 
+    GIMR_CGP_240524_ALESWA_VisiumCytAssist_FFPE/240626_A00488_0459_AHGNWCDRX5/PCa20130_C1_20272_C2/fastqs
+  repo:
+    url: git@github.com:Swarbricklab/visium.git
+    rev_lock: 5a047b43864dac39d3ed9844ea47906aa6427b19
+outs:
+- hash: md5
+  path: P4_P13
+  md5: 92d372c3aa50077df34da14b557b6289.dir
+  size: 25208876359
+  nfiles: 10

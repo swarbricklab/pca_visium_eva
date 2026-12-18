@@ -8,7 +8,7 @@ project_dir = "/share/ScratchGeneral/sopvan/datasets/pca_visium_eva"
 data_dir = os.path.join(project_dir, 'data')
 res_dir = os.path.join(project_dir, "results")
 h5ad_dir = os.path.join(project_dir, "data/processed/anndata_objects")
-sample_id = "A1_20033"
+sample_id = "A1_P25"
 raw_data_dir=os.path.join(project_dir, 'data', 'processed', 'spaceranger_outs')
 
 seed=42

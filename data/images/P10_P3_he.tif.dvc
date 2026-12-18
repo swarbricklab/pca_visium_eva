@@ -1,0 +1,13 @@
+md5: cf3b5846dbb8fd6c2937512185bb3b3d
+frozen: true
+deps:
+- path: 
+    GIMR_CGP_240524_ALESWA_VisiumCytAssist_FFPE/240626_A00488_0459_AHGNWCDRX5/PCa20153_C1_20128_C1/images/he/Slide_1_20153_C1_20128_C1_measurements_snapshot.tif
+  repo:
+    url: git@github.com:Swarbricklab/visium.git
+    rev_lock: 5a047b43864dac39d3ed9844ea47906aa6427b19
+outs:
+- md5: d43897116311876d830b39fe856f1b44
+  size: 5475844
+  hash: md5
+  path: P10_P3_he.tif

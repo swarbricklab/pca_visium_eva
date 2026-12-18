@@ -26,33 +26,35 @@ parser = argparse.ArgumentParser(description="Import Visium data & save as .h5ad
                                  formatter_class=argparse.ArgumentDefaultsHelpFormatter)
 
 # Required
+parser.add_argument("--project_dir", help="Path to the root of the project directory")
 parser.add_argument("--raw_data_dir", help="Path to raw data")
 parser.add_argument("--h5ad_dir", help="Path to directory for .h5ad output files")
-parser.add_argument("--sample_id", help="Sample ID")
-parser.add_argument("--project_dir", help="Path to the root of the project directory")
+parser.add_argument("--spot_anno_dir", help="Path to directory for per-spot annotations (from Loupe)")
+parser.add_argument("--section_name", help="Section name")
 parser.add_argument("--min_count", help="Minimal number of counts per spot", type=int)
 parser.add_argument("--min_gene", help="Minimal number of genes per spot", type=int)
 parser.add_argument("--outs_path", help="Path to spaceranger 'outs'")
 parser.add_argument("--use_data", help="Which data to use (log_norm or SCT)")
 
-
 args = vars(parser.parse_args())
 
 
 # --- Arguments
+project_dir=args["project_dir"]
 raw_data_dir = args["raw_data_dir"]
 h5ad_dir=args["h5ad_dir"]
-sample_id=args["sample_id"]
-project_dir=args["project_dir"]
+spot_anno_dir=args["spot_anno_dir"]
 
+section_name=args["section_name"]
 min_count=args["min_count"]
 min_gene=args["min_gene"]
-
+# min_spots=args["min_spots"]
+use_data=args["use_data"]
 
 # --- Load the raw anndata object
 
 input_adata_dir = os.path.join(project_dir, h5ad_dir, 'raw')
-adata = ad.read(os.path.join(input_adata_dir, f'{sample_id}_raw.h5ad'))
+adata = ad.read(os.path.join(input_adata_dir, f'{section_name}_raw.h5ad'))
 
 
 # --- Do some very conservative filtering: only spots with 0 counts
@@ -107,6 +109,6 @@ os.makedirs(outs_dir, exist_ok=True)
 
 print(f"Saving .h5ad files to {outs_dir}")
 
-ad.AnnData.write(adata, filename=os.path.join(outs_dir, f"{sample_id}_log_norm.h5ad"))
+ad.AnnData.write(adata, filename=os.path.join(outs_dir, f"{section_name}_log_norm.h5ad"))
 
 print("Script succesfully completed")

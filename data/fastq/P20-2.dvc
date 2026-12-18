@@ -1,0 +1,14 @@
+md5: b9f579f89628c9fc537f5df3d5ee8678
+frozen: true
+deps:
+- path: 
+    GIMR_GWCCG_220504_ALESWA_10X_Visium/220606_A00152_0625_BHLFFKDSX3/V11Y24-112_B1/fastq
+  repo:
+    url: git@github.com:Swarbricklab/visium.git
+    rev_lock: 5a047b43864dac39d3ed9844ea47906aa6427b19
+outs:
+- md5: adfbb6dd70ee5356a17d50977c789e5e.dir
+  size: 5163936434
+  nfiles: 16
+  hash: md5
+  path: P20-2

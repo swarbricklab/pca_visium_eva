@@ -1,0 +1,13 @@
+md5: 8ab62aa9b39774363c7d279b70a7729b
+frozen: true
+deps:
+- path: 
+    GIMR_GWCCG_230203_ALESWA_10x_Visium_FFPE/230331_A00152_0821_BHW7CNDSX5/B1_20111/images/B1_20111.tif
+  repo:
+    url: git@github.com:Swarbricklab/visium.git
+    rev_lock: 5a047b43864dac39d3ed9844ea47906aa6427b19
+outs:
+- hash: md5
+  path: P2-2.tif
+  md5: 72bea25779619a2629ab114be9ad744d
+  size: 545077150

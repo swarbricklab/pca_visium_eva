@@ -1,0 +1,3 @@
+location_on_slide,section_name,sample_name,sample_id_uns,patient_id,type,batch,spots,visium_slide_id,zenodo_id
+NA,PCaP10_C1_P3_C1,PCaP10_C1_P3_C1,P10-1_P3-1,P10_P3,cancer,3,,V53U05-388B,P10_P3
+NA,PCaP4_C1_P13_C2,PCaP4_C1_P13_C2,P4-1_P13-2,P4_P13,cancer,3,,V53U05-388A,P4_P13

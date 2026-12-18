@@ -51,13 +51,13 @@ do
         -S /bin/bash \
         -o $log_dir/$s.out \
         -e $log_dir/$s.err \
-        -M s.vanderleij@garvan.org.au \
+        -M e.apostolov@garvan.org.au \
         -m a \
         -V \
         -pe smp $n_cores \
         -l mem_requested=8G \
-        $run_script_file $function_script_file $raw_data_dir $h5ad_dir $project_dir $s $environment
+        $run_script_file $function_script_file $project_dir $raw_data_dir $h5ad_dir $spot_anno_dir $min_count $min_gene $s $environment $use_data
         
 done
 
-
+##        $run_script_file $function_script_file $raw_data_dir $h5ad_dir $project_dir $s $environment
