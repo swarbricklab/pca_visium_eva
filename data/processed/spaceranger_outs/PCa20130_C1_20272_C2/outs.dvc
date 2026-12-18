@@ -1,4 +1,4 @@
-md5: 3129f198a0ab2f1270483ce82430fc8f
+md5: fa30c7946cdbe63bffb293fe37f63f8f
 frozen: true
 deps:
 - path: 
@@ -7,7 +7,7 @@ deps:
     url: git@github.com:swarbricklab/visium-counts.git
     rev_lock: 9659a598e1292d82bf0ca9480294738f5a8edac0
 outs:
-- md5: e733f91af6c787b6c9fb567c037b25b7.dir
-  size: 20714888674
-  nfiles: 79
+- md5: 65513dc4d7100c5aebaec2e086cc5ae6.dir
+  size: 20713966174
+  nfiles: 78
   path: outs
