@@ -86,13 +86,9 @@ outs_path = os.path.join(raw_data_dir, section_name, 'outs')
 
 # -- Load data
 
-v2_spatial_file = outs_path + '/spatial/tissue_positions.csv'
-v1_spatial_file = outs_path + '/spatial/tissue_positions_list.csv'
-
-# if V1 spatial position file does not exist, create a new one
-if os.path.exists(v1_spatial_file) == False:
-    v2_spatial_df = pd.read_csv(v2_spatial_file)
-    v2_spatial_df.to_csv(path_or_buf = v1_spatial_file, header=None,index=False)
+# outs_path is a DVC import: never write into it (that changes the import's hash, which then cannot be
+# pushed). scanpy >= 1.10 reads both 'spatial/tissue_positions.csv' (spaceranger >= 2.0) and the older
+# 'spatial/tissue_positions_list.csv', so no conversion is needed.
 
 adata = sc.read_visium(
     path=outs_path,
@@ -138,12 +134,12 @@ adata.uns['metadata'] = metadata_dict
 # Add in per-spot level sample-id (relevant when there are two samples on the same section) as meta data in adata.obs
 files_in_dir = os.listdir(spot_anno_dir)
 
-# Filter files to find the one containing section_name in its name
+# Spot annotations are named '<section_name>_sample_id.csv'. Match exactly: a substring match can pick the
+# wrong file with short de-identified names (e.g. 'A1_P2' would match 'A1_P25_...').
 selected_file = None
-for filename in files_in_dir:
-    if section_name in filename:
-        selected_file = os.path.join(spot_anno_dir, filename)
-        break
+expected_file = f"{section_name}_sample_id.csv"
+if expected_file in files_in_dir:
+    selected_file = os.path.join(spot_anno_dir, expected_file)
 
 # Check if a file was found
 if selected_file:
