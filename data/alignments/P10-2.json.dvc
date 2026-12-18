@@ -1,0 +1,13 @@
+md5: b52f913cec2f9670477bb71fec9cc008
+frozen: true
+deps:
+- path: 
+    GIMR_GWCCG_230203_ALESWA_10x_Visium_FFPE/230331_A00152_0821_BHW7CNDSX5/D1_20153_C2/images/D1_20153_C2.json
+  repo:
+    url: git@github.com:Swarbricklab/visium.git
+    rev_lock: 5a047b43864dac39d3ed9844ea47906aa6427b19
+outs:
+- md5: 114f6b69cd7d0cf8a9c1bb8d98be536a
+  size: 534835
+  hash: md5
+  path: P10-2.json

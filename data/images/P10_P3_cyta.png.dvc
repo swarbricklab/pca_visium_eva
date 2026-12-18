@@ -1,0 +1,13 @@
+md5: 5d87a9bc0e17710ae5a811c90d006038
+frozen: true
+deps:
+- path: 
+    GIMR_CGP_240524_ALESWA_VisiumCytAssist_FFPE/240626_A00488_0459_AHGNWCDRX5/PCa20153_C1_20128_C1/images/cytassist/V53U05-388Bmanual_alignment.png
+  repo:
+    url: git@github.com:Swarbricklab/visium.git
+    rev_lock: 5a047b43864dac39d3ed9844ea47906aa6427b19
+outs:
+- md5: dd20a77e7eb513af5cfeb7981df1e7ad
+  size: 8338691
+  hash: md5
+  path: P10_P3_cyta.png
