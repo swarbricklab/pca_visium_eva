@@ -1,4 +1,4 @@
-md5: 7f8923e88e8014feb985a112faa4ec22
+md5: 0744b79e23b79844b3705e99cc70e13d
 frozen: true
 deps:
 - path: GIMR_GWCCG_230203_ALESWA_10x_Visium_FFPE/analyses/C1_20130_C1/VISIUM/C1_20130_C1
@@ -6,7 +6,7 @@ deps:
     url: git@github.com:swarbricklab/visium-counts.git
     rev_lock: 9659a598e1292d82bf0ca9480294738f5a8edac0
 outs:
-- path: C1_20130_C1
+- path: C1_P4_C1
   md5: 0f71b1471e6a97490b351f6fa24b0aea.dir
   size: 4232033269
   nfiles: 64

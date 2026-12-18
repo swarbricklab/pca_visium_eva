@@ -5,8 +5,8 @@
 # Save results as .h5ad file
 
 # NOTA BENE !!!
-# adata.uns['metadata']['sample_id'] contains section level sample_id. Relevant in cases where two different sample ids are on a single slide (e.g., '20153-1_20128-1')
-# adata.obs['sample_id'] contains barcode level sample_id. As above - spots are assigned to samples manually in Loupe (e.g., '20153-1', and ' 20128-1')
+# adata.uns['metadata']['sample_id'] contains section level sample_id. Relevant in cases where two different sample ids are on a single slide (e.g., 'P10-1_P3-1')
+# adata.obs['sample_id'] contains barcode level sample_id. As above - spots are assigned to samples manually in Loupe (e.g., 'P10-1' and 'P3-1'; spots not assigned to either sample are 'Exclude')
 
 # --- Define environment
 # env: preprocessing
